@@ -1,0 +1,35 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2962FF', 'secondaryColor': '#00C853', 'tertiaryColor': '#757575'}}}%%
+
+flowchart TB
+    subgraph ext["External Systems"]
+        RSS["42 RSS Sources<br/>GlobeNewswire · PRNewswire<br/>SEC EDGAR · Yahoo Finance<br/>Defense.gov · etc."]
+        APIS["News/Data APIs<br/>Finnhub · SAM.gov<br/>Alphavantage · Newsdata"]
+        IR["IR Pages<br/>(HTML scraping)"]
+        TG["Telegram Bot API<br/>(6 daily capsules)"]
+    end
+
+    subgraph actors["Actors"]
+        OWNER["Owner / Researcher<br/>(discovery mode · no auto-trade)"]
+        AUDITOR["Auditor / Reviewer<br/>(post-mortem + benchmark)"]
+    end
+
+    ACC["Acc-narrativa<br/>Event-driven signal pipeline<br/>rule-based · 18 event classes"]
+
+    OWNER -->|"trigger run · review capsules"| ACC
+    AUDITOR -->|"replay · benchmark vs SPY/QQQ"| ACC
+
+    RSS -->|"feed XML"| ACC
+    APIS -->|"REST/JSON"| ACC
+    IR -->|"HTML public pages"| ACC
+    ACC -->|"6 capsule files +<br/>alert messages"| TG
+
+    classDef system fill:#2962FF,stroke:#1E88E5,color:white
+    classDef external fill:#00C853,stroke:#00E676,color:white
+    classDef actor fill:#757575,stroke:#9E9E9E,color:white
+    class ACC system
+    class RSS,APIS,IR,TG external
+    class OWNER,AUDITOR actor
+
+%% Notes
+%% Modo operativo: research / discovery. NO automatización de trading.
+%% NO-GO vinculante de capital allocation hasta cierre M8 (golden set sin etiquetar).

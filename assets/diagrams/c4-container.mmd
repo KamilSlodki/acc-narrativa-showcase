@@ -1,0 +1,102 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2962FF', 'secondaryColor': '#00C853', 'tertiaryColor': '#FF6D00'}}}%%
+
+flowchart TB
+    subgraph boundary["Acc-narrativa Pipeline"]
+        subgraph ingest_tier["Ingest Tier"]
+            RSS_FETCH["RSS Fetcher<br/>feedparser + circuit breaker"]
+            API_FETCH["API Fetchers<br/>Finnhub · SAM.gov · etc"]
+            HTML_SCRAPE["IR Page Scraper<br/>BeautifulSoup multi-stage"]
+        end
+
+        subgraph nlp_tier["NLP Tier"]
+            CLASSIFIER["18-class Event Classifier<br/>rule-based · confidence scoring"]
+            ENTITY["Entity Resolver<br/>multi-stage CIK → dictionary<br/>→ fuzzy → full-text → APIs"]
+        end
+
+        subgraph evidence_tier["Evidence Layer (6 gates)"]
+            G1["Sanity check"]
+            G2["Source reliability<br/>(7 buckets)"]
+            G3["Editorial spam R1/R2"]
+            G4["Entity validation"]
+            G5["Event anchor"]
+            G6["Source weight aggregation"]
+            DECISION["Decision Engine<br/>TRADE / WATCH / CURATE / REJECT"]
+        end
+
+        subgraph risk_tier["Risk Layer (P1-P3)"]
+            P1["WatchPromoter<br/>auto-upgrade on follow-up"]
+            P2["KellySizer<br/>half-Kelly + liquidity-aware"]
+            P3["ExitMonitor<br/>stops + news-triggered exits"]
+        end
+
+        subgraph edge_tier["Edge Evaluator"]
+            MAGNITUDE["Magnitude Scorer<br/>Wilson CI lower bound"]
+            TWO_LANE["Two-Lane Classifier<br/>Precision · Home-Run"]
+            CALENDAR["Pre-Event Calendar<br/>position_modifier"]
+        end
+
+        subgraph output_tier["Output & Storage"]
+            CRITIC["Critic Worker<br/>5 rules pre-Telegram"]
+            CAPSULES["6 Daily Capsules<br/>alerts · narratives · catalysts<br/>crypto · emphasis · edge"]
+            AUDIT[("Audit Log JSONL<br/>append-only")]
+            ARTIFACTS[("Artifacts<br/>daily/YYYY-MM-DD/")]
+        end
+
+        subgraph obs_tier["Observability"]
+            METRICS["Prometheus metrics<br/>signals_total · trade_pnl<br/>active_positions · etc."]
+            HEALTH["FastAPI<br/>/health · /ready · /metrics"]
+            ALERTS["Telegram health-check<br/>HEALTHY · DEGRADED · FAILED"]
+        end
+    end
+
+    subgraph external["External"]
+        SOURCES["RSS + APIs + IR"]
+        TG["Telegram"]
+    end
+
+    SOURCES --> RSS_FETCH
+    SOURCES --> API_FETCH
+    SOURCES --> HTML_SCRAPE
+    RSS_FETCH --> CLASSIFIER
+    API_FETCH --> CLASSIFIER
+    HTML_SCRAPE --> CLASSIFIER
+    CLASSIFIER --> ENTITY
+    ENTITY --> G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> DECISION
+    DECISION -->|TRADE/WATCH| P1
+    P1 --> P2 --> P3
+    P3 --> MAGNITUDE
+    MAGNITUDE --> TWO_LANE
+    TWO_LANE --> CALENDAR
+    CALENDAR --> CRITIC
+    DECISION -->|REJECT| AUDIT
+    CRITIC --> CAPSULES
+    CAPSULES --> TG
+    CRITIC --> AUDIT
+    DECISION --> ARTIFACTS
+    P3 --> METRICS
+    METRICS --> HEALTH
+    HEALTH --> ALERTS
+
+    classDef ingest fill:#FF6D00,stroke:#FF9100,color:white
+    classDef nlp fill:#7C4DFF,stroke:#651FFF,color:white
+    classDef evidence fill:#D32F2F,stroke:#B71C1C,color:white
+    classDef risk fill:#FBC02D,stroke:#F57F17,color:black
+    classDef edge fill:#2962FF,stroke:#1E88E5,color:white
+    classDef output fill:#388E3C,stroke:#1B5E20,color:white
+    classDef obs fill:#00BFA5,stroke:#1DE9B6,color:white
+    classDef external fill:#757575,stroke:#9E9E9E,color:white
+
+    class RSS_FETCH,API_FETCH,HTML_SCRAPE ingest
+    class CLASSIFIER,ENTITY nlp
+    class G1,G2,G3,G4,G5,G6,DECISION evidence
+    class P1,P2,P3 risk
+    class MAGNITUDE,TWO_LANE,CALENDAR edge
+    class CRITIC,CAPSULES,AUDIT,ARTIFACTS output
+    class METRICS,HEALTH,ALERTS obs
+    class SOURCES,TG external
+
+%% Notes
+%% Pipeline 6 capas con responsabilidades estrictamente separadas.
+%% Cero LLM en pipeline operativo (decision arquitectonica explicita, INV-AN-04).
+%% Critic Worker rule-based pre-Telegram con 5 reglas fail-safe (ADR-063).
+%% Capital allocation: NO-GO vinculante hasta cierre M8 (golden set + benchmark mandatory).

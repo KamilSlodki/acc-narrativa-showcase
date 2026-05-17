@@ -1,0 +1,18 @@
+All Rights Reserved.
+
+Copyright (c) 2026 SatData Solutions.
+
+This repository is the public technical showcase of Acc-narrativa, a rule-based event-driven narrative signal pipeline for financial markets research. The content (README, diagrams, architecture documentation) is provided for informational and portfolio purposes only.
+
+No part of the original project's source code, classification rules, scoring thresholds, calibration parameters, watchlist composition, golden master dataset, owner trading positions, or proprietary methodology calibration is included in this repository.
+
+The materials may not be reproduced, distributed, or used to derive automated trading systems, signal generators, or scoring pipelines without independent legal, technical, and ethical validation.
+
+This repository does not constitute:
+- Financial advice or trading recommendations.
+- A signal service or alert subscription.
+- A guide to algorithmic trading.
+
+The architectural patterns described (rule-based NLP pipelines, multi-stage entity resolution, decision matrix with multiple validation gates, risk layer with Kelly sizing, magnitude scorer with two-lane classification, golden master validation methodology) are documented for educational and portfolio purposes only.
+
+For inquiries: solutions.satdata@gmail.com
