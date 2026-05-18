@@ -508,7 +508,7 @@ Este proyecto sigue un sistema operativo de ingeniería propio del autor, replic
 
 - Cada decisión estructural se documenta como ADR versionada con contexto + alternativas evaluadas + consecuencias + plan de rollout.
 - Cada cambio significativo pasa por `verify-findings` adversarial (auditoría con segundo agente independiente, ratio de ruido objetivo < 15%).
-- Documentación arc42 + C4 (Context + Container) + runbooks operativos + postmortems formales.
+- Documentación arc42 + C4 (Context + Container) + runbooks operativos + postmortems formales. Detalle completo del protocolo en [`docs/documentation-protocol.md`](docs/documentation-protocol.md).
 - Engineering-playbook propio con **60+ archivos doctrinales cross-proyecto**, evolucionado iterativamente desde incidentes reales.
 
 *Detalles operativos completos del playbook bajo acuerdo de confidencialidad.*
