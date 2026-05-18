@@ -4,11 +4,13 @@
 
 [![Status](https://img.shields.io/badge/status-research%20mode%20%C2%B7%20discovery-yellow.svg)](#estado)
 [![Approach](https://img.shields.io/badge/approach-rule--based%20%C2%B7%20explicable-blue.svg)](#por-qué-rule-based-y-no-llm)
-[![Role](https://img.shields.io/badge/role-AI%20Automation%20Engineer-blueviolet.svg)](#contacto)
+[![Role](https://img.shields.io/badge/role-AI%20Systems%20Engineer%20%C2%B7%20NLP%2FSignals-blueviolet.svg)](#contacto)
 [![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-5%20protocols%20%C2%B7%2060%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
 [![ADRs](https://img.shields.io/badge/ADRs-26%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
 [![Tests](https://img.shields.io/badge/tests-389%20passing-success.svg)](#madurez-técnica)
 [![Stack](https://img.shields.io/badge/stack-FastAPI%20%7C%20Prefect%20%7C%20spaCy%20%7C%20K8s-informational.svg)](#stack-técnico)
+
+> **Para founding / staff AI roles** — pipeline rule-based de signals narrativos sobre equity US con clasificador determinista de 18 tipos de evento, 6 gates de validación de evidencia (Entity / Source / Event / Gate / Sanity / Spam), Risk Layer con Kelly sizing y exit monitoring, orquestación Prefect + Kubernetes con HPA, 26 ADRs versionadas, 389 tests passing, golden master + benchmark mandatory + κ-audit + walk-forward. Explicabilidad como invariante (cero LLM en pipeline de decisión).
 
 <table>
 <tr>
