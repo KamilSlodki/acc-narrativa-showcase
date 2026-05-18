@@ -4,6 +4,8 @@
 
 [![Status](https://img.shields.io/badge/status-research%20mode%20%C2%B7%20discovery-yellow.svg)](#estado)
 [![Approach](https://img.shields.io/badge/approach-rule--based%20%C2%B7%20explicable-blue.svg)](#por-qué-rule-based-y-no-llm)
+[![Role](https://img.shields.io/badge/role-AI%20Automation%20Engineer-blueviolet.svg)](#contacto)
+[![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-5%20protocols%20%C2%B7%2060%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
 [![ADRs](https://img.shields.io/badge/ADRs-26%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
 [![Tests](https://img.shields.io/badge/tests-389%20passing-success.svg)](#madurez-técnica)
 [![Stack](https://img.shields.io/badge/stack-FastAPI%20%7C%20Prefect%20%7C%20spaCy%20%7C%20K8s-informational.svg)](#stack-técnico)
@@ -487,6 +489,29 @@ Los retos técnicos resueltos (clasificación de items watchlist, entity resolut
 - **K8s deployment ready**: manifests completos (Deployment, HPA, PVC, ConfigMap, Ingress, Secrets template) con requests/limits explícitos.
 - **arc42 + C4 architecture documentation** completa en el repositorio privado.
 - **Disciplina de validación**: golden master methodology + benchmark mandatory + κ-audit + walk-forward.
+
+---
+
+## Sistema operativo de ingeniería aplicado
+
+Este proyecto sigue un sistema operativo de ingeniería propio del autor, replicado y mejorado cross-proyecto a lo largo de 13+ proyectos del ecosistema. La documentación es activo de primera clase, no afterthought.
+
+**5 protocolos doctrinales activos**:
+
+- **Automation Engineering Protocol** — stage-gate horizontal de cambio: change-spec → guard layer → release train → rollback playbook.
+- **Prompt Engineering Protocol** — diseño modular de prompts con estructura fija (required / optional / exclusion keywords + patterns regex + confidence scoring + anti-echo + whitelist validator + schema JSON validation).
+- **Post-Development Verification Protocol** — 4 niveles de verificación tras cada cambio: estática + integración + canarios E2E con datos sintéticos + observabilidad diaria.
+- **Post-Development Gates** — 94 gates pre-merge / pre-deploy / post-deploy con checklist bloqueante.
+- **Frozen Zones & Regression Prevention** — distinción explícita CONFIG (estable) vs HEALTH (móvil), auditoría holística periódica, mapa de zonas frozen para prevenir regresión cross-pieza.
+
+**Disciplina cross-proyecto**:
+
+- Cada decisión estructural se documenta como ADR versionada con contexto + alternativas evaluadas + consecuencias + plan de rollout.
+- Cada cambio significativo pasa por `verify-findings` adversarial (auditoría con segundo agente independiente, ratio de ruido objetivo < 15%).
+- Documentación arc42 + C4 (Context + Container) + runbooks operativos + postmortems formales.
+- Engineering-playbook propio con **60+ archivos doctrinales cross-proyecto**, evolucionado iterativamente desde incidentes reales.
+
+*Detalles operativos completos del playbook bajo acuerdo de confidencialidad.*
 
 ---
 
