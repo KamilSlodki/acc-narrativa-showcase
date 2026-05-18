@@ -26,7 +26,7 @@
 
 Los analistas que operan sobre eventos de mercado (M&A, earnings, contratos gubernamentales, aprobaciones regulatorias) reciben **cientos de noticias al día** desde múltiples fuentes heterogéneas. Filtrar manualmente para distinguir un catalizador accionable de ruido es fatigoso y propenso a sesgo. Las soluciones del mercado fallan sistémicamente en estas dimensiones:
 
-| ❌ Antipatrón sistémico de la industria | ✅ Patrón aplicado en Acc-narrativa |
+| Antipatrón sistémico de la industria | Patrón aplicado en Acc-narrativa |
 |---|---|
 | Modelos LLM opacos que no explican por qué un evento fue marcado → cero trazabilidad regulatoria | **Rule-based explicable**: cada decisión tiene la regla que la disparó documentada |
 | Clasificador único binario (relevante / no) → pierde estructura del evento | **18 clases de evento** (earnings_beat, m&a, fda_approval, insider_buy, contract_award, etc.) con confidence scoring por clase |
@@ -43,17 +43,17 @@ Los analistas que operan sobre eventos de mercado (M&A, earnings, contratos gube
 
 Acc-narrativa es un pipeline de seis capas con responsabilidades estrictamente separadas, cada capa testeable de forma independiente:
 
-1. 📥 **Ingestion**: feedparser sobre 42 fuentes RSS (GlobeNewswire, PRNewswire, SEC EDGAR, Yahoo Finance, Defense.gov, etc.) + APIs (Finnhub news + insider Form 4, SAM.gov government contracts, Alphavantage precios) + scraping respetuoso de IR pages con BeautifulSoup multi-stage selector.
+1. **Ingestion**: feedparser sobre 42 fuentes RSS (GlobeNewswire, PRNewswire, SEC EDGAR, Yahoo Finance, Defense.gov, etc.) + APIs (Finnhub news + insider Form 4, SAM.gov government contracts, Alphavantage precios) + scraping respetuoso de IR pages con BeautifulSoup multi-stage selector.
 
-2. 🔍 **NLP Classification**: clasificador determinista de 18 tipos de evento con `required_keywords` / `optional_keywords` / `exclusion_keywords` + patterns regex + confidence scoring por evento. Cero LLM en el pipeline.
+2. **NLP Classification**: clasificador determinista de 18 tipos de evento con `required_keywords` / `optional_keywords` / `exclusion_keywords` + patterns regex + confidence scoring por evento. Cero LLM en el pipeline.
 
-3. 🎯 **Evidence Layer (Block 0 + 6 gates)**: Sanity check → Source reliability (7 buckets de procedencia con pesos diferenciados) → Editorial spam (R1/R2) → Entity resolution (multi-stage CIK → dictionary → fuzzy → full-text) → Event anchor (consistency between content and claimed event) → Source weight aggregation. Output: `TRADE_CANDIDATE` / `WATCH` / `REJECT` con `reject_reason` documentado.
+3. **Evidence Layer (Block 0 + 6 gates)**: Sanity check → Source reliability (7 buckets de procedencia con pesos diferenciados) → Editorial spam (R1/R2) → Entity resolution (multi-stage CIK → dictionary → fuzzy → full-text) → Event anchor (consistency between content and claimed event) → Source weight aggregation. Output: `TRADE_CANDIDATE` / `WATCH` / `REJECT` con `reject_reason` documentado.
 
-4. ⚙️ **Risk Layer (P1-P3)**: WatchPromoter (auto-upgrade WATCH→TRADE en follow-up) + KellySizer (half-Kelly con caps + liquidity-aware) + ExitMonitor (stop-loss, profit-taking, news-triggered exits con horizon 30 días).
+4. **Risk Layer (P1-P3)**: WatchPromoter (auto-upgrade WATCH→TRADE en follow-up) + KellySizer (half-Kelly con caps + liquidity-aware) + ExitMonitor (stop-loss, profit-taking, news-triggered exits con horizon 30 días).
 
-5. 📊 **Edge Evaluator**: validación por (event_type × horizon) con magnitude scorer + two-lane classification + window map por evento (earnings 1d/5d, contracts 10d/20d/60d). Reglas Wilson CI lower bound para evitar inferir edge sobre muestras pequeñas.
+5. **Edge Evaluator**: validación por (event_type × horizon) con magnitude scorer + two-lane classification + window map por evento (earnings 1d/5d, contracts 10d/20d/60d). Reglas Wilson CI lower bound para evitar inferir edge sobre muestras pequeñas.
 
-6. 📦 **Output**: 6 cápsulas Telegram diarias (`01_alerts` TRADE_CANDIDATE only, `02_narratives` theme clustering, `03_catalysts` ledger completo, `04_crypto` señales exchange-agnostic, `05_emphasis` watchlist residual marcada no-tradeable, `06_edge` reglas M6 validadas) + audit log JSONL append-only + storage en `artifacts/daily/YYYY-MM-DD/`.
+6. **Output**: 6 cápsulas Telegram diarias (`01_alerts` TRADE_CANDIDATE only, `02_narratives` theme clustering, `03_catalysts` ledger completo, `04_crypto` señales exchange-agnostic, `05_emphasis` watchlist residual marcada no-tradeable, `06_edge` reglas M6 validadas) + audit log JSONL append-only + storage en `artifacts/daily/YYYY-MM-DD/`.
 
 ---
 
