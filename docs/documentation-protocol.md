@@ -1,6 +1,6 @@
 # Protocolo de documentación
 
-Este proyecto sigue un protocolo de documentación replicado cross-proyecto en 13+ proyectos del ecosistema del autor. **La documentación es activo de primera clase, no afterthought.**
+Este proyecto sigue un protocolo de documentación replicado cross-proyecto en múltiples proyectos del ecosistema del autor. **La documentación es activo de primera clase, no afterthought.**
 
 ---
 
