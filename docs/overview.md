@@ -91,8 +91,9 @@ Critic Worker rule-based pre-Telegram aplica 5 reglas adversariales determiníst
 ## Qué lo diferencia
 
 - **Cero LLM en pipeline operativo**: decisión arquitectónica explícita por trazabilidad regulatoria + estabilidad operativa + iteración rápida.
-- **26 ADRs versionadas** documentando cada decisión estructural.
-- **389 tests passing** con coverage explícito sobre evidence layer, risk layer, reporters, NLP, integración.
+- **45 ADRs versionadas** documentando cada decisión estructural.
+- **4 000+ funciones de test** (conteo estático) sobre evidence layer, risk layer, reporters, NLP, integración y validación de research.
+- **Veredicto de rentabilidad pre-registrado**: 20 pruebas con hipótesis y umbral fijados de antemano; resultado publicado tal cual (sin ventaja propia) y una cifra favorable retirada tras auditarla.
 - **Decision matrix de 4 carriles** (TRADE / WATCH / CURATE / REJECT) con double validation.
 - **Golden master methodology** con κ-audit protocol + dedup 3-step + versionado.
 - **Benchmark mandatory walk-forward** contra SPY/QQQ + 6 niveles (B0-B6) con cost-aware evaluation.
@@ -102,10 +103,10 @@ Critic Worker rule-based pre-Telegram aplica 5 reglas adversariales determiníst
 
 ## Estado del proyecto
 
-- **Pipeline técnico operativo**: 6 capas, 389 tests, 18 narrativas, 6 gates, 6 cápsulas, K8s deployment-ready.
-- **NO-GO vinculante** de capital allocation hasta cierre del milestone M8 (target 2026-06-19).
+- **Pipeline técnico operativo**: 6 capas, 4 000+ tests, 18 narrativas, 6 gates, 6 cápsulas, K8s deployment-ready.
+- **NO-GO de capital allocation**: el benchmark M8 cerró en NO-GO y el veredicto de rentabilidad (2026-10-06, 20 pruebas) cerró la búsqueda de ventaja propia por una frontera pre-registrada.
 - **Modo actual**: discovery / research metodológico. Las señales abren hipótesis, no deciden capital.
-- **En curso**: construcción del golden set etiquetado (N≥400-500 catalysts con forward returns verificados) + benchmark walk-forward 12m contra SPY/QQQ.
+- **En curso**: registros forward sin capital para las pruebas aún abiertas del catálogo y validación del valor de veto del sistema.
 
 ## Equipo y respaldo
 

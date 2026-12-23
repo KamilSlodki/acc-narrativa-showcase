@@ -1,20 +1,20 @@
 # Acc-narrativa — Event-Driven Narrative Signal Pipeline
 
-**Pipeline rule-based de extracción y validación de catalizadores narrativos sobre mercados de equity US: clasificador determinista de 18 tipos de evento + 6 gates de validación de evidencia (Entity / Source / Event / Gate / Sanity / Spam) + Risk Layer con Kelly sizing y exit monitoring + orquestación Prefect + deployment-ready Kubernetes. Diseñado con disciplina institucional: 26 ADRs versionadas, 389 tests passing, suite de validación con golden master + benchmark mandatory. En modo discovery / research metodológico; NO emite recomendaciones de capital hasta cierre del milestone de validación.**
+**Pipeline rule-based de extracción y validación de catalizadores narrativos sobre mercados de equity US: clasificador determinista de 18 tipos de evento + 6 gates de validación de evidencia (Entity / Source / Event / Gate / Sanity / Spam) + Risk Layer con Kelly sizing y exit monitoring + orquestación Prefect + deployment-ready Kubernetes. Diseñado con disciplina institucional: 45 ADRs versionadas, 4 000+ tests, suite de validación con golden master + benchmark mandatory. En modo discovery / research metodológico; NO emite recomendaciones de capital hasta cierre del milestone de validación.**
 
-[![Status](https://img.shields.io/badge/status-research%20mode%20%C2%B7%20discovery-yellow.svg)](#estado)
+[![Status](https://img.shields.io/badge/status-research%20mode%20%C2%B7%20veredicto%20pre--registrado%20cerrado-yellow.svg)](#estado)
 [![Approach](https://img.shields.io/badge/approach-rule--based%20%C2%B7%20explicable-blue.svg)](#por-qué-rule-based-y-no-llm)
 [![Role](https://img.shields.io/badge/role-AI%20Systems%20Engineer%20%C2%B7%20NLP%2FSignals-blueviolet.svg)](#contacto)
 [![Engineering Doctrine](https://img.shields.io/badge/engineering%20doctrine-5%20protocols%20%C2%B7%2060%2B%20files-9cf.svg)](#sistema-operativo-de-ingeniería-aplicado)
-[![ADRs](https://img.shields.io/badge/ADRs-26%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
-[![Tests](https://img.shields.io/badge/tests-389%20passing-success.svg)](#madurez-técnica)
+[![ADRs](https://img.shields.io/badge/ADRs-45%20versionadas-orange.svg)](#decisiones-arquitectónicas-seleccionadas)
+[![Tests](https://img.shields.io/badge/tests-4000%2B-success.svg)](#madurez-técnica)
 [![Stack](https://img.shields.io/badge/stack-FastAPI%20%7C%20Prefect%20%7C%20spaCy%20%7C%20K8s-informational.svg)](#stack-técnico)
 
-> **Para founding / staff AI roles** — pipeline rule-based de signals narrativos sobre equity US con clasificador determinista de 18 tipos de evento, 6 gates de validación de evidencia (Entity / Source / Event / Gate / Sanity / Spam), Risk Layer con Kelly sizing y exit monitoring, orquestación Prefect + Kubernetes con HPA, 26 ADRs versionadas, 389 tests passing, golden master + benchmark mandatory + κ-audit + walk-forward. Explicabilidad como invariante (cero LLM en pipeline de decisión).
+> **Para founding / staff AI roles** — pipeline rule-based de signals narrativos sobre equity US con clasificador determinista de 18 tipos de evento, 6 gates de validación de evidencia (Entity / Source / Event / Gate / Sanity / Spam), Risk Layer con Kelly sizing y exit monitoring, orquestación Prefect + Kubernetes con HPA, 45 ADRs versionadas, 4 000+ tests, golden master + benchmark mandatory + κ-audit + walk-forward, y un veredicto de rentabilidad pre-registrado y cerrado tras 20 pruebas (sin ventaja propia demostrable; ver [Estado](#estado)). Explicabilidad como invariante (cero LLM en pipeline de decisión).
 
 <table>
 <tr>
-<td align="center" width="33%"><sub>METODOLOGÍA + DOCTRINA</sub><br/><b>26 ADRs · 389 tests</b><br/><sub>golden master + benchmark mandatory</sub></td>
+<td align="center" width="33%"><sub>METODOLOGÍA + DOCTRINA</sub><br/><b>45 ADRs · 4 000+ tests</b><br/><sub>20 pruebas pre-registradas · veredicto cerrado</sub></td>
 <td align="center" width="33%"><sub>CLASIFICACIÓN + VALIDACIÓN</sub><br/><b>18 event classes · 6 gates</b><br/><sub>rule-based explicable · cero LLM en pipeline</sub></td>
 <td align="center" width="33%"><sub>DEPLOY-READY</sub><br/><b>42 RSS sources · K8s + HPA</b><br/><sub>Prometheus instrumentado · health probes</sub></td>
 </tr>
@@ -242,7 +242,7 @@ flowchart TB
 | Notificaciones | python-telegram-bot 21 | 6 cápsulas diarias |
 | State / persistence | SQLite (dev) + PostgreSQL (prod) + Alembic | File-based artifacts diarios JSONL + MD |
 | Observabilidad | prometheus-client 0.21 | 8+ métricas custom + K8s scraping annotation |
-| Tests | pytest 8.3 | **389 passing · 0 fail** |
+| Tests | pytest 8.3 | **4 000+ funciones de test** (conteo estático) |
 | Containerización | Docker multi-stage + docker-compose | 3 servicios: app · scheduler · test |
 | Deploy | Kubernetes manifests + HPA | requests 250m CPU / 512Mi RAM · HPA 2-10 réplicas |
 | CI/CD | GitHub Actions + pre-commit hooks + detect-secrets | ci.yml + daily-pipeline.yml |
@@ -251,7 +251,7 @@ flowchart TB
 
 ## Decisiones arquitectónicas seleccionadas
 
-26 ADRs versionadas en el proyecto privado. Siete que ejemplifican el criterio aplicado:
+45 ADRs versionadas en el proyecto privado. Siete que ejemplifican el criterio aplicado:
 
 | ADR | Decisión | Por qué importa |
 |---|---|---|
@@ -351,6 +351,16 @@ Ocho retos técnicos / arquitectónicos resueltos durante el proyecto. Estructur
 
 </details>
 
+<details>
+<summary><b>9. Veredicto pre-registrado de rentabilidad: 20 pruebas, sin ventaja propia, y una cifra favorable retirada (2026-10)</b></summary>
+
+- **Síntoma / contexto**: un pipeline técnicamente completo no demuestra que sus señales ganen dinero. El riesgo real era seguir probando variantes hasta que alguna saliera bien por azar.
+- **Causa raíz**: sin hipótesis, muestra y umbral fijados de antemano, cada prueba nueva es una oportunidad más de sobreajuste, y un resultado favorable aislado no es distinguible de ruido.
+- **Fix**: catálogo de 20 pruebas con hipótesis, N y veredicto por prueba (benchmark contra SPY/QQQ, walk-forward fuera de muestra, contrafactuales, placebo emparejado, event studies por familia, registros forward), todas netas de un umbral de costes declarado. Una ADR fijó antes de la última prueba que un resultado negativo cerraba la búsqueda; salió negativo y se cerró. El único resultado favorable (un factor público de momentum) se auditó aparte: la cifra de cabecera estaba inflada por un tramo sin historial contabilizado en liquidez y por concentración sectorial del universo elegido a posteriori, y se retiró.
+- **Lección**: el entregable de un sistema de research no es una señal que funcione, es un veredicto que se pueda defender. Pre-registrar la frontera de parada y auditar con el mismo rigor los resultados favorables que los desfavorables es lo que evita publicar una ventaja que no existe.
+
+</details>
+
 ---
 
 ## Por qué rule-based y no LLM
@@ -373,11 +383,11 @@ El ML / LLM puede ser una capa adicional cuando la cobertura rule-based llegue a
 |---|---|---|
 | **Fuentes RSS configuradas** | 42 | GlobeNewswire, PRNewswire, SEC EDGAR, Yahoo Finance, Defense.gov, etc. |
 | **Watchlist (sectorial)** | ~60 tickers US large-cap | Tech / Defense / Healthcare / Finance / Transport / Energy + dynamic discovery |
-| **Frecuencia** | Diaria configurable (cron 06:15 UTC) | Scheduler desactivado por owner durante validación M1-M8 |
+| **Frecuencia** | Diaria configurable (cron 06:15 UTC) | Cron del workflow desactivado; ejecución bajo demanda (corridas manuales registradas) |
 | **Cápsulas Telegram emitidas** | 6 por run | alerts · narratives · catalysts · crypto · emphasis · edge |
 | **Infraestructura K8s** | requests 250m CPU / 512Mi RAM · limits 1000m / 2Gi | HPA 2-10 réplicas · scraping Prometheus anotado |
-| **Tests passing** | **389 / 0 fail** | pytest 8.3 · coverage scope: evidence layer (120+), risk layer (88), reporters (200+), NLP (300+), integration (588) |
-| **ADRs versionadas** | 26 | Numeradas ADR-051 a ADR-065 + ADR-VAL-* + ADR-OPS-* |
+| **Tests** | **4 000+ funciones de test** | pytest 8.3 · conteo estático sobre el repositorio privado · evidence layer, risk layer, reporters, NLP, integración y validación de research |
+| **ADRs versionadas** | 45 | Serie numerada + ADR-VAL-* + ADR-OPS-* + ADRs de pre-registro por prueba |
 | **Database** | SQLite (dev) · PostgreSQL (prod) | Alembic migrations |
 | **Storage operacional** | `artifacts/daily/YYYY-MM-DD/` JSONL + Markdown | Sin DB externa para artefactos diarios |
 | **Observabilidad** | Prometheus + `/health` + `/ready` + `/metrics` + Telegram alerts | HEALTHY · DEGRADED · FAILED · UNKNOWN |
@@ -396,7 +406,8 @@ El ML / LLM puede ser una capa adicional cuando la cobertura rule-based llegue a
 | Edge Evaluator | Producción técnica · two-lane + magnitude scorer |
 | 6 Telegram capsules | Producción técnica · emisión bajo demanda |
 | K8s deployment | Templates completos · no deployed actualmente |
-| **Capital allocation** | **NO-GO vinculante** hasta cierre M8 (2026-06-19) por golden set sin etiquetar (ADR-OWNER-01) |
+| **Capital allocation** | **NO-GO**. El benchmark M8 cerró en NO-GO y el veredicto de rentabilidad (2026-10-06, 20 pruebas) cerró la búsqueda de ventaja propia por una frontera fijada antes de ver el resultado |
+| **Veredicto de rentabilidad** | Comprar por narrativa o catalizador positivo: refutado con potencia estadística. Lo que se sostiene es un factor público de momentum (no es ventaja propia) y el valor de veto del sistema (candidato, no validado) |
 | Modo operativo actual | **Discovery / research metodológico** · señales abren hipótesis, NO deciden capital |
 
 ---
@@ -412,22 +423,23 @@ El ML / LLM puede ser una capa adicional cuando la cobertura rule-based llegue a
 - [x] Edge Evaluator con magnitude scorer + two-lane.
 - [x] Pre-event calendar layer.
 - [x] 6 cápsulas Telegram diarias.
-- [x] 26 ADRs versionadas.
-- [x] 389 tests passing.
+- [x] 45 ADRs versionadas.
+- [x] 4 000+ funciones de test.
+- [x] Benchmark M8 contra SPY/QQQ ejecutado: NO-GO.
+- [x] Catálogo de 20 pruebas de rentabilidad con hipótesis, tamaño de muestra y umbral declarados de antemano; veredicto cerrado el 2026-10-06.
+- [x] Auditoría posterior del único resultado favorable: la cifra de cabecera resultó inflada por dos artefactos de medida y se retiró (2026-10-19).
 - [x] K8s deployment manifests + HPA.
 - [x] Observabilidad Prometheus + health probes.
 - [x] CI/CD GitHub Actions + pre-commit + detect-secrets.
 - [x] Pipeline orchestration via YAML recipe.
 - [x] Critic Worker rule-based pre-Telegram.
 
-**En curso (milestones de validación)**
+**En curso (seguimiento forward, sin capital)**
 
-- [ ] M1-M8: golden set etiquetado (N≥400-500 catalysts con forward returns verificados).
-- [ ] Benchmark mandatory walk-forward 12m contra SPY/QQQ + B0-B6 framework.
-- [ ] κ-audit protocol sobre golden master (Cohen's κ > 0.75).
-- [ ] Decisión GO / NO-GO de capital allocation post-M8 (target 2026-06-19).
+- [ ] Registros forward que siguen acumulando muestra para las pruebas aún abiertas del catálogo.
+- [ ] Validar o descartar el valor de veto (lo que el sistema rechaza) con más de un régimen de mercado.
 
-**Roadmap condicional (post-M8 si GO)**
+**Roadmap condicional (solo si alguna prueba abierta supera su umbral pre-registrado)**
 
 - [ ] Sentinel layer adicional sobre señales emitidas.
 - [ ] Métricas Prometheus + alerting visual dashboard.
@@ -439,7 +451,8 @@ El ML / LLM puede ser una capa adicional cuando la cobertura rule-based llegue a
 ## Compliance y honestidad operacional
 
 - **Estado regulatorio**: research mode · no operación con capital · no servicio a terceros · sin obligaciones MiFID aplicables al sistema actual.
-- **Bloqueador declarado por el owner**: NO-GO vinculante de capital allocation hasta cierre del milestone M8 (target 2026-06-19) por golden set sin etiquetar. Documentado en ADR-OWNER-01. Sistema en modo discovery / research.
+- **Veredicto publicado tal cual salió**: el benchmark M8 cerró en NO-GO y el catálogo de 20 pruebas (2026-10-06) concluyó que el sistema no tiene ventaja propia demostrable con estos datos. La frontera de parada estaba escrita en una ADR antes de ejecutar la última prueba; se cumplió y la búsqueda se cerró. Sistema en modo research.
+- **Retirada de una cifra propia**: el único resultado favorable del catálogo (un factor público de momentum) se auditó después. Su cifra de cabecera estaba inflada por un tramo sin historial suficiente contabilizado en liquidez y por concentración sectorial del universo elegido a posteriori. Se corrigió en el propio documento de veredicto.
 - **Posiciones del owner en tracking research**: cualquier posición personal del owner como trader se mantiene en tracking research manual separado, **NO** corresponde a recomendaciones del bot. El bot abre hipótesis; el owner aplica filtro triple antes de cualquier decisión.
 - **No automatización de trading**: cero conexión con brokers. Pipeline emite cápsulas Telegram para revisión humana.
 - **Scraping respetuoso**: rate limiting + delays + compliance con robots.txt. 42 fuentes RSS son feeds públicos.
@@ -483,8 +496,9 @@ Los retos técnicos resueltos (clasificación de items watchlist, entity resolut
 
 ## Madurez técnica
 
-- **26 ADRs versionadas** documentando decisiones estructurales con alternativas evaluadas y consecuencias.
-- **389 tests passing · 0 fail** (pytest 8.3) sobre evidence layer, risk layer, reporters, NLP e integración.
+- **45 ADRs versionadas** documentando decisiones estructurales con alternativas evaluadas y consecuencias.
+- **4 000+ funciones de test** (pytest 8.3, conteo estático) sobre evidence layer, risk layer, reporters, NLP, integración y validación de research.
+- **Veredicto de rentabilidad pre-registrado y cerrado** (20 pruebas): sin ventaja propia demostrable; la cifra favorable inflada se retiró tras auditarla.
 - **Pre-commit hooks** activos con detect-secrets baseline.
 - **CI/CD GitHub Actions** con linting + tests + smoke tests.
 - **Observabilidad real**: Prometheus instrumentado en código + endpoints `/health` `/ready` `/metrics` + K8s scraping annotation + Telegram health-check automático con severidades.
@@ -522,7 +536,7 @@ Este proyecto sigue un sistema operativo de ingeniería propio del autor, replic
 **SatData Solutions** — Valencia, España
 
 - Email: solutions.satdata@gmail.com
-- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamilslodki/)
+- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/)
 - Portfolio: [satdata-portfolio](https://github.com/KamilSlodki/satdata-portfolio)
 
 > Conversaciones técnicas sobre event-driven signal pipelines, rule-based NLP con disciplina institucional, validación metodológica con golden master + benchmark mandatory, y arquitecturas de decisión multi-capa bajo NDA. No se aceptan consultas de trading automatizado ni señales de capital allocation.

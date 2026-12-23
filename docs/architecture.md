@@ -309,7 +309,7 @@ JSONL estructurado con `RedactingFormatter` que redacta automáticamente:
 
 ## Limitaciones conocidas (transparencia operacional)
 
-- **NO-GO de capital allocation hasta cierre M8**: golden set sin etiquetar bloquea decisión GO.
+- **NO-GO de capital allocation**: el benchmark M8 cerró en NO-GO y el catálogo de 20 pruebas pre-registradas (2026-10-06) no encontró ventaja propia demostrable.
 - **Backtest agregado, no por ticker**: por diseño conservador hasta tener golden master.
 - **Sin Sharpe / max drawdown documentados**: deliberado hasta benchmark walk-forward 12m completo.
 - **Emphasis stream NO tradeable**: estructura, no recomendación. Marcado explícitamente.

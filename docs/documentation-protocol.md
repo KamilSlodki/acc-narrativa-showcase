@@ -37,7 +37,7 @@ Plan rollout  → cómo se materializa
 Plan rollback → cómo se revierte si rompe algo
 ```
 
-**26 ADRs versionadas** en el repositorio privado a fecha de este showcase. Decisiones clave (rule-based vs LLM, golden master mandatory, benchmark mandatory, walk-forward, modo discovery) están resumidas en el README, sección *Decisiones arquitectónicas seleccionadas*.
+**45 ADRs versionadas** en el repositorio privado a fecha de este showcase. Decisiones clave (rule-based vs LLM, golden master mandatory, benchmark mandatory, walk-forward, modo discovery) están resumidas en el README, sección *Decisiones arquitectónicas seleccionadas*.
 
 ### 4. Runbooks operativos
 
